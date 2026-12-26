@@ -1,9 +1,12 @@
 package demo;
 
+import java.util.List;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
+import jakarta.persistence.Query;
 
 public class Driver {
 	
@@ -37,17 +40,29 @@ public class Driver {
 		
 		
 		
+//		et.begin();
+//		Student student = em.find(Student.class, 2);
+//		student.setMarks(100);
+//		em.merge(student);
+//		et.commit();
+//		
+
+//		Query query = em.createQuery("select s from Student s");
+//		List<Student> resultList = query.getResultList();
+//		
+//		System.out.println(resultList);
+		
+//		Query query = em.createQuery("select s from Student s where s.id=1");
+//		Student result= (Student) query.getSingleResult();
+//		System.out.println(result);
+		
 		et.begin();
-		Student student = em.find(Student.class, 2);
-		student.setMarks(100);
-		em.merge(student);
+		Query query = em.createQuery("Update Student s set s.name= :name where s.id= :id ");
+		query.setParameter("name","sweety");
+		query.setParameter("id", 2);
+		int i = query.executeUpdate();
+		System.out.println(i);
 		et.commit();
 		
-
 	}
-	
-	
-	
-	
-
 }
