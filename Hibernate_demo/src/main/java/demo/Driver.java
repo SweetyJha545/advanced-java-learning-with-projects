@@ -14,19 +14,40 @@ public class Driver {
 		
 		
 		
-		Student s1 = new Student();
-		s1.setName("vishal");
-		s1.setId(3);
-		s1.setMarks(50);
+//		Student s1 = new Student();
+//		s1.setName("vishal");
+//		s1.setId(2);
+//		s1.setMarks(50);
+//		
+//		try {
+//		et.begin();
+////		em.persist(s1);
+//		et.commit();
+//		}catch (Exception e){
+//			et.rollback();
+//			e.printStackTrace();
+//		}
 		
-		try {
-		em.persist(s1);
+//		Student student = em.find(Student.class, 1);
+//		System.out.println(student);
+		
+//		et.begin();
+//		em.remove(em.find(Student.class,3));
+//		et.commit();
+		
+		
+		
+		et.begin();
+		Student student = em.find(Student.class, 2);
+		student.setMarks(100);
+		em.merge(student);
 		et.commit();
-		}catch (Exception e){
-			et.rollback();
-			e.printStackTrace();
-		}
 		
+
 	}
+	
+	
+	
+	
 
 }
