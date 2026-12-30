@@ -56,13 +56,16 @@ public class Driver {
 //		Student result= (Student) query.getSingleResult();
 //		System.out.println(result);
 		
-		et.begin();
-		Query query = em.createQuery("Update Student s set s.name= :name where s.id= :id ");
-		query.setParameter("name","sweety");
-		query.setParameter("id", 2);
-		int i = query.executeUpdate();
-		System.out.println(i);
-		et.commit();
+//		et.begin();
+//		Query query = em.createQuery("Update Student s set s.name= :name where s.id= :id ");
+//		query.setParameter("name","sweety");
+//		query.setParameter("id", 2);
+//		int i = query.executeUpdate();
+//		System.out.println(i);
+//		et.commit();
 		
+		Query query = em.createQuery("select s from Student s where s.id= 10 or true");
+		List<Student> resultList = query.getResultList();
+		System.out.println(resultList);
 	}
 }
