@@ -10,11 +10,11 @@ import jakarta.persistence.Query;
 
 public class Driver {
 	
-	public static void main(String[] args) {
-		EntityManagerFactory emf = Persistence.createEntityManagerFactory("sweety");
-		EntityManager em = emf.createEntityManager();
-		EntityTransaction et = em.getTransaction();
-		
+//	public static void main(String[] args) {
+//		EntityManagerFactory emf = Persistence.createEntityManagerFactory("sweety");
+//		EntityManager em = emf.createEntityManager();
+//		EntityTransaction et = em.getTransaction();
+//		
 		
 		
 //		Student s1 = new Student();
@@ -64,8 +64,8 @@ public class Driver {
 //		System.out.println(i);
 //		et.commit();
 		
-		Query query = em.createQuery("select s from Student s where s.id= 10 or true");
-		List<Student> resultList = query.getResultList();
-		System.out.println(resultList);
-	}
+//		Query query = em.createQuery("select s from Student s where s.id= 10 or true");
+//		List<Student> resultList = query.getResultList();
+//		System.out.println(resultList);
+//	}
 }
